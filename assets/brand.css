@@ -47,8 +47,8 @@ body.darkmode--activated #git-wiki-content pre {
 
 html,
 body {
-  background: var(--uerjbotz-page-background);
-  color:      var(--uerjbotz-page-foreground);
+  background: var(--uerjbotz-page-background) !important;
+  color:      var(--uerjbotz-page-foreground) !important;
   font-family: "Roboto", sans-serif;
 }
 
@@ -86,13 +86,14 @@ a:hover {
   border-bottom: 1px solid var(--uerjbotz-sidebar-divider);
 }
 
-.git-wiki-main-logo img {
+#git-wiki-sidebar .git-wiki-main-logo img {
   display: block;
   width: 100%;
   height: auto;
   max-height: 96px;
   object-fit: contain;
   object-position: left center;
+  background: transparent;
   margin-bottom: 0.75rem;
 }
 
@@ -131,6 +132,49 @@ a:hover {
   max-width: 1080px;
   margin: 0 auto;
   padding: 2.5rem 2.75rem 4rem;
+}
+
+footer {
+  float: none;
+  padding: 1.25rem 2.75rem;
+  background: var(--uerjbotz-page-background);
+  color: var(--uerjbotz-page-foreground);
+  text-align: center;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 1.5rem 0;
+}
+
+.pagination > :is(a, span) {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--uerjbotz-table-border-color);
+  border-radius: 4px;
+  background: var(--uerjbotz-muted-background);
+  color: var(--uerjbotz-page-foreground) !important;
+  text-decoration: none;
+}
+
+#git-wiki-content .pagination > a,
+#git-wiki-content .pagination > a:hover {
+  background-color: var(--uerjbotz-red);
+  border-color: var(--uerjbotz-red);
+  color: var(--uerjbotz-white) !important;
+}
+
+#git-wiki-content .pagination > a:hover {
+  background-color: var(--uerjbotz-cornell-red);
+  border-color: var(--uerjbotz-cornell-red);
+}
+
+.pagination > .page_number {
+  background: transparent;
+  border-color: transparent;
 }
 
 #git-wiki-content {
@@ -249,6 +293,10 @@ button,
     margin-top: 0 !important;
   }
 
+  footer {
+    padding: 1rem 1.25rem;
+  }
+
   #git-wiki-mobile-header {
     position: fixed;
     left: 0;
@@ -291,7 +339,7 @@ button,
 
   body.darkmode--activated .git-wiki-page,
   body.darkmode--activated .row,
-  body.darkmode--activated .col-lg-9,
+  body.darkmode--activated .col-lg-8,
   body.darkmode--activated footer {
     border: 0 !important;
     box-shadow: none !important;

@@ -82,24 +82,24 @@ defaults:
     scope:
       path: "" # an empty string here means all files in the project
     values:
-      layout: "git-wiki-bs-lux"
+      layout: "git-wiki-uerjbotz"
  -
     scope:
       path: ""
       type: "pages"
     values:
-      layout: "git-wiki-bs-lux"
+      layout: "git-wiki-uerjbotz"
  -
     scope:
       path: ""
       type: "posts"
     values:
-      layout: "git-wiki-post"
+      layout: "git-wiki-uerjbotz-post"
  -
     scope:
       path: "assets/blog"
     values:
-      layout: "git-wiki-blog"
+      layout: "git-wiki-uerjbotz-blog"
 sass:
     style: compressed
 plugins:
