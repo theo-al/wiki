@@ -1,57 +1,89 @@
 :root {
-  --uerjbotz-red: #da291c;
+  --uerjbotz-red:         #da291c;
   --uerjbotz-cornell-red: #b31b1b;
-  --uerjbotz-vermilion: #f9423a;
-  --uerjbotz-black: #2d2926;
-  --uerjbotz-white: #f2f3f4;
+  --uerjbotz-vermilion:   #f9423a;
+  --uerjbotz-black:       #2d2926;
+  --uerjbotz-white:       #f2f3f4;
+
+  --uerjbotz-dark-surface:     #1f1c1a;
+  --uerjbotz-muted-background: #e7e8e9;
+
+  --uerjbotz-table-background:   transparent;
+  --uerjbotz-table-border-color: rgba(45, 41, 38, 0.18);
+  --uerjbotz-cell-border-color:  rgba(45, 41, 38, 0.12);
+  --uerjbotz-sidebar-divider:    rgba(242, 243, 244, 0.2);
+  --uerjbotz-quote-background:   rgba(218, 41, 28, 0.06);
+
+  --uerjbotz-page-background:    var(--uerjbotz-white);
+  --uerjbotz-page-foreground:    var(--uerjbotz-black);
+  --uerjbotz-link-color:         var(--uerjbotz-cornell-red);
+  --uerjbotz-link-hover-color:   var(--uerjbotz-red);
+  --uerjbotz-surface-background: var(--uerjbotz-black);
+  --uerjbotz-surface-foreground: var(--uerjbotz-white);
+}
+
+html:has(body.darkmode--activated) {
+  --uerjbotz-muted-background:   var(--uerjbotz-dark-surface);
+  --uerjbotz-table-background:   var(--uerjbotz-dark-surface);
+  --uerjbotz-table-border-color: rgba(242, 243, 244, 0.18);
+  --uerjbotz-cell-border-color:  rgba(242, 243, 244, 0.18);
+
+  --uerjbotz-page-background:    var(--uerjbotz-black);
+  --uerjbotz-page-foreground:    var(--uerjbotz-white);
+  --uerjbotz-link-color:         var(--uerjbotz-vermilion);
+  --uerjbotz-link-hover-color:   var(--uerjbotz-white);
+  --uerjbotz-surface-background: var(--uerjbotz-dark-surface);
+}
+
+body.darkmode--activated :is(.darkmode-layer, .darkmode-background) {
+  display: none !important;
+}
+
+body.darkmode--activated #git-wiki-sidebar,
+body.darkmode--activated #git-wiki-content code,
+body.darkmode--activated #git-wiki-content pre {
+  border-color: var(--uerjbotz-cell-border-color) !important;
 }
 
 html,
 body {
-  background: var(--uerjbotz-white);
-  color: var(--uerjbotz-black);
+  background: var(--uerjbotz-page-background);
+  color:      var(--uerjbotz-page-foreground);
   font-family: "Roboto", sans-serif;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: var(--uerjbotz-black);
+h1, h2, h3, h4, h5, h6 {
   font-family: "Teachers", "Roboto", sans-serif;
   letter-spacing: -0.01em;
 }
 
-a,
-.git-wiki-page a {
-  color: var(--uerjbotz-cornell-red);
+h1, h2, h3, h4, h5, h6, p, li, strong, td, th, code, pre {
+  color: var(--uerjbotz-page-foreground) !important;
 }
 
-a:hover,
-.git-wiki-page a:hover {
-  color: var(--uerjbotz-red);
+a {
+  color: var(--uerjbotz-link-color) !important;
+}
+
+a:hover {
+  color: var(--uerjbotz-link-hover-color) !important;
 }
 
 #git-wiki-sidebar {
-  background: var(--uerjbotz-black);
-  color: var(--uerjbotz-white);
+  background: var(--uerjbotz-surface-background) !important;
+  color:      var(--uerjbotz-surface-foreground) !important;
   padding: 1.25rem 1rem;
   min-height: 100vh;
 }
 
-#git-wiki-sidebar a,
-#git-wiki-sidebar h1,
-#git-wiki-sidebar p,
-#git-wiki-sidebar li {
-  color: var(--uerjbotz-white);
+#git-wiki-sidebar :is(a, h1, p, li) {
+  color: var(--uerjbotz-surface-foreground) !important;
 }
 
 .git-wiki-main-logo {
   margin-bottom: 1.5rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(242, 243, 244, 0.2);
+  border-bottom: 1px solid var(--uerjbotz-sidebar-divider);
 }
 
 .git-wiki-main-logo img {
@@ -92,18 +124,24 @@ a:hover,
 #git-wiki-sidebar li a:hover {
   background: var(--uerjbotz-red);
   border-left-color: var(--uerjbotz-vermilion);
-  color: #fff;
+  color: var(--uerjbotz-white);
 }
 
 .git-wiki-page {
   max-width: 1080px;
   margin: 0 auto;
   padding: 2.5rem 2.75rem 4rem;
-  background: var(--uerjbotz-white);
 }
 
 #git-wiki-content {
   line-height: 1.65;
+}
+
+.git-wiki-page,
+.git-wiki-page footer,
+#git-wiki-content {
+  background: var(--uerjbotz-page-background) !important;
+  color:      var(--uerjbotz-page-foreground) !important;
 }
 
 #git-wiki-content hr {
@@ -114,44 +152,45 @@ a:hover,
 #git-wiki-content table {
   border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid rgba(45, 41, 38, 0.18);
+  background: var(--uerjbotz-table-background) !important;
+  border: 1px solid var(--uerjbotz-table-border-color) !important;
 }
 
 #git-wiki-content th {
-  background: var(--uerjbotz-black);
-  color: #fff;
+  background: var(--uerjbotz-surface-background) !important;
+  color:      var(--uerjbotz-surface-foreground) !important;
 }
 
 #git-wiki-content th,
 #git-wiki-content td {
-  border-right: 1px solid rgba(45, 41, 38, 0.12);
-  border-bottom: 1px solid rgba(45, 41, 38, 0.12);
+  border-right:  1px solid var(--uerjbotz-cell-border-color) !important;
+  border-bottom: 1px solid var(--uerjbotz-cell-border-color) !important;
   padding: 0.65rem 0.8rem;
 }
 
 #git-wiki-content code,
 #git-wiki-content pre {
-  background: #e7e8e9;
-  color: var(--uerjbotz-black);
+  background: var(--uerjbotz-muted-background) !important;
+  color:      var(--uerjbotz-page-foreground);
   border-radius: 4px;
 }
 
 #git-wiki-content blockquote {
   border-left: 4px solid var(--uerjbotz-red);
-  background: rgba(218, 41, 28, 0.06);
-  color: var(--uerjbotz-black);
+  background: var(--uerjbotz-quote-background);
+  color:      var(--uerjbotz-page-foreground);
   padding: 0.75rem 1rem;
 }
 
 #git-wiki-mobile-header {
-  background: var(--uerjbotz-black);
-  color: var(--uerjbotz-white);
+  background: var(--uerjbotz-surface-background) !important;
+  color:      var(--uerjbotz-surface-foreground) !important;
   border-bottom: 3px solid var(--uerjbotz-red);
   padding: 0.35rem 0.5rem;
 }
 
 #git-wiki-mobile-header a {
-  color: var(--uerjbotz-white);
+  color: var(--uerjbotz-surface-foreground);
   font-family: "Teachers", "Roboto", sans-serif;
 }
 
@@ -174,19 +213,88 @@ button,
   font-weight: 600;
 }
 
+.git-wiki-tools .tools-element {
+  border-left-color: var(--uerjbotz-cornell-red);
+}
+
 .btn-primary,
 .w3-red {
-  background: var(--uerjbotz-red) !important;
+  background:   var(--uerjbotz-red) !important;
   border-color: var(--uerjbotz-red) !important;
-  color: #fff !important;
+  color: var(--uerjbotz-white) !important;
 }
 
 @media (max-width: 992px) {
+  body {
+    padding: 0;
+  }
+
+  .wrapper,
+  .wrapper > .row {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .wrapper {
+    padding-top: 55px;
+  }
+
   #git-wiki-sidebar {
     min-height: 100%;
   }
 
   .git-wiki-page {
     padding: 1.5rem 1.25rem 3rem;
+    margin-top: 0 !important;
+  }
+
+  #git-wiki-mobile-header {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 15px;
+    box-sizing: border-box;
+  }
+
+  #git-wiki-mobile-header button {
+    flex: 0 0 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    background: var(--uerjbotz-black) !important;
+    color:      var(--uerjbotz-white) !important;
+    border: 0;
+  }
+
+  #git-wiki-mobile-header a {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    color: var(--uerjbotz-white) !important;
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+
+  #git-wiki-mobile-header img {
+    display: none;
+  }
+
+  body.darkmode--activated .git-wiki-page,
+  body.darkmode--activated .row,
+  body.darkmode--activated .col-lg-9,
+  body.darkmode--activated footer {
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
   }
 }
